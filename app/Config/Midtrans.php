@@ -2,11 +2,27 @@
 
 namespace Config;
 
-class Midtrans
+use CodeIgniter\Config\BaseConfig;
+
+/**
+ * Midtrans keys are read from .env, never committed:
+ *
+ *   midtrans.serverKey    = SB-Mid-server-xxxx
+ *   midtrans.clientKey    = SB-Mid-client-xxxx
+ *   midtrans.isProduction = false
+ */
+class Midtrans extends BaseConfig
 {
-    public $serverKey = 'midtrans server key';
-    public $clientKey = 'midtrans client key';
-    public $isProduction = false; // Set to true for production
-    public $isSanitized = true;
-    public $is3ds = true;
+    public string $serverKey   = '';
+    public string $clientKey   = '';
+    public bool $isProduction  = false;
+    public bool $isSanitized   = true;
+    public bool $is3ds         = true;
+
+    public function snapJsUrl(): string
+    {
+        return $this->isProduction
+            ? 'https://app.midtrans.com/snap/snap.js'
+            : 'https://app.sandbox.midtrans.com/snap/snap.js';
+    }
 }
